@@ -1,5 +1,7 @@
 # Dlib 2.0
 
+[![访客统计](https://visitor-badge.laobi.icu/badge?page_id=daydream-wjh.dlib-face-expression-v2&left_text=Visitors&logo=github)](#访客统计)
+
 基于 **Dlib** 的人脸表情识别 2.0：沿用 1.0 的"68 关键点 → 几何特征"路线，把特征整理成表格数据集，并补齐**多分类器横向对比**（SVM / KNN / 决策树 / 逻辑回归）与 **PSO 粒子群自动调参**，训练好的模型用 `joblib` 落盘，实时识别端加载 KNN 模型上屏。
 
 > 1.0 是 2019 年四人小组课程项目（已申请软件著作权），本仓库是其后续重构版本；改造前的原版见 [`dlib-face-expression`](https://github.com/daydream-wjh/dlib-face-expression) 仓库。
@@ -249,3 +251,13 @@ python pso.py
 | `face/pso.py` | `from sklearn.datasets import load_iris` 未使用 | 删除 |
 | `face/pso.py` | 特征列 `0:5` 与 `SVM.py` 的 `0:6` 不一致 | **保留未改**，代码里加了注释说明属另一处改动 |
 
+## 访客统计
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/visitor-stats/visitor-trend-dark.svg">
+  <img alt="访客趋势折线图：GitHub 官方流量统计的每日页面浏览量与独立访客数" src="docs/assets/visitor-stats/visitor-trend-light.svg" width="860">
+</picture>
+
+折线图数据来自 GitHub 官方 Traffic API：蓝线是每日页面浏览量（PV），橙线是每日独立访客数（UV，按日去重）。GitHub 只保留最近 14 天明细，[GitHub Actions 工作流](.github/workflows/visitor-stats.yml)每天把最新数据合并进[仓库内历史记录](docs/assets/visitor-stats/history.json)，再绘制成最近 30 天的趋势图（不足 30 天时展示已有全部天数）。
+
+顶部访客徽章由第三方按图片加载次数计数，与这里的 GitHub 官方流量口径不同，两者数值会有差异；徽章与图表都只与仓库页面有关。
